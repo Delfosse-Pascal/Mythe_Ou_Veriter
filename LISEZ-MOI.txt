@@ -1,0 +1,65 @@
+================================================================
+  MYTHE OU VÉRITÉ — Atlas local des mythes du monde
+================================================================
+
+OUVRIR LE SITE
+--------------
+Double-cliquez sur  index.html  (à la racine).
+Tout fonctionne hors-ligne, sans serveur ni connexion Internet.
+
+STRUCTURE
+---------
+index.html ............ Accueil : cases vers tous les dossiers,
+                        lecteur audio multicolore (la musique
+                        continue quand on change de page).
+pages/ ................ Les 8 dossiers de mythes + la galerie :
+   cosmogoniques.html ...... origine de l'univers      (50)
+   theogoniques.html ....... origine des dieux         (50)
+   anthropogoniques.html ... création de l'humain      (50)
+   etiologiques.html ....... explication du monde      (50)
+   moraux.html ............. le bien et le mal          (50)
+   fondateurs.html ......... peuples et institutions   (50)
+   historiques.html ........ identité collective       (50)
+   eschatologiques.html .... fin du monde              (50)
+   galerie.html ............ toutes les illustrations
+data/ ................. Le texte des 400 mythes (un fichier .js
+                        par dossier). Modifiable librement.
+assets/ ............... style.css (thème clair/sombre, polices
+                        calligraphiques), app.js (lightbox, thème,
+                        recherche), art.js (illustrations SVG).
+image/ ................ Vos images éventuelles + manifest.js.
+musique/ .............. Les 7 musiques d'ambiance (.mp3).
+
+FONCTIONS
+---------
+- Thème clair / sombre (bouton en haut), mémorisé.
+- Recherche + filtre par verdict (mythe / vérité / nuancé) sur
+  chaque dossier.
+- Clic sur une illustration = agrandissement ; touche ÉCHAP = fermer.
+- Chaque illustration affiche ses dimensions et son poids réel.
+- Bouton « Retour à l'accueil » sur chaque page.
+- Lecteur audio : disque multicolore = lecture/pause ; ⏮ ⏭ = pistes ;
+  🔁 = répéter ; la barre = se déplacer dans le morceau.
+  Aucune lecture automatique : vous lancez la musique vous-même.
+
+AJOUTER VOS PROPRES IMAGES
+--------------------------
+1. Déposez vos fichiers (.jpg/.png…) dans le dossier  image/
+2. Ouvrez  image/manifest.js  et listez-les, par ex. :
+     window.MOV_IMAGES = [
+       { src:"olympe.jpg", title:"Le mont Olympe", cat:"Cosmogonie" }
+     ];
+3. Elles apparaîtront dans pages/galerie.html (section « Vos images »)
+   avec dimensions et taille détectées automatiquement.
+
+AJOUTER / CHANGER LA MUSIQUE
+----------------------------
+Placez vos .mp3 dans  musique/  nommés  « Musique (1).mp3 » … etc.
+(Pour en ajouter au-delà de 7, modifiez la boucle dans index.html.)
+
+LIENS EXTERNES
+--------------
+Chaque dossier propose un lien Wikipédia (en bas de page) pour
+approfondir. Ces liens sont facultatifs : le site reste entièrement
+fonctionnel sans Internet.
+================================================================

@@ -1,0 +1,260 @@
+/* =====================================================================
+   Mythe ou Vérité — Feuille de style partagée
+   100% local, aucune dépendance externe.
+   Polices calligraphiques : Gabriola / Segoe Script (présentes sur
+   Windows), repli cursive universel.
+   ===================================================================== */
+
+:root{
+  --cal: "Gabriola", "Segoe Script", "Brush Script MT", "Lucida Calligraphy", cursive;
+  --serif: "Constantia", "Georgia", "Cambria", "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+
+  /* Palette claire par défaut */
+  --bg:        #f4ecd8;
+  --bg2:       #e9dcc0;
+  --panel:     #fffaf0;
+  --ink:       #2b2118;
+  --ink-soft:  #5a4a38;
+  --line:      #c9b48d;
+  --accent:    #8a5a2b;
+  --accent2:   #b8860b;
+  --gold:      #c9a227;
+  --shadow:    rgba(60,40,10,.20);
+  --halo:      rgba(201,162,39,.35);
+  --true:      #2e7d32;
+  --false:     #b3261e;
+  --nuance:    #b8860b;
+}
+
+[data-theme="dark"]{
+  --bg:        #0f0d1a;
+  --bg2:       #16132a;
+  --panel:     #1b1733;
+  --ink:       #ece6ff;
+  --ink-soft:  #b9aee0;
+  --line:      #3a3260;
+  --accent:    #c9a227;
+  --accent2:   #e0b84a;
+  --gold:      #f0d060;
+  --shadow:    rgba(0,0,0,.55);
+  --halo:      rgba(224,184,74,.30);
+  --true:      #6fdc7a;
+  --false:     #ff6f6f;
+  --nuance:    #f0d060;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--serif);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, var(--halo), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, var(--halo), transparent 55%),
+    linear-gradient(160deg, var(--bg), var(--bg2));
+  background-attachment:fixed;
+  min-height:100vh;
+  line-height:1.6;
+  transition:background .6s ease, color .4s ease;
+}
+
+/* Filigrane mythologique animé en fond */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.06;
+  background-image:
+    repeating-linear-gradient(45deg, var(--accent) 0 2px, transparent 2px 26px),
+    repeating-linear-gradient(-45deg, var(--accent2) 0 2px, transparent 2px 26px);
+  -webkit-mask:radial-gradient(circle at 50% 50%, #000, transparent 75%);
+          mask:radial-gradient(circle at 50% 50%, #000, transparent 75%);
+  animation:drift 40s linear infinite;
+}
+@keyframes drift{to{background-position:520px 520px, -520px 520px}}
+
+/* Titres calligraphiques */
+h1,h2,h3,.cal{font-family:var(--cal);font-weight:400;letter-spacing:.5px;line-height:1.1}
+h1{font-size:clamp(2.4rem,6vw,4.6rem);margin:.2em 0}
+h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:var(--accent2)}
+
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:24px}
+
+/* ---------- Barre supérieure commune ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:12px 20px;
+  background:color-mix(in srgb, var(--panel) 82%, transparent);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 24px var(--shadow);
+}
+.topbar .brand{font-family:var(--cal);font-size:1.7rem;color:var(--accent);white-space:nowrap}
+.topbar .spacer{flex:1}
+
+.btn{
+  font-family:var(--sans);font-size:.92rem;cursor:pointer;
+  border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;color:var(--ink);
+  background:var(--panel);
+  transition:transform .15s ease, box-shadow .2s ease, background .3s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px var(--shadow)}
+.btn:active{transform:translateY(0)}
+.btn.home::before{content:"\1F3DB";font-size:1.05rem}
+
+/* ---------- Hero ---------- */
+.hero{
+  text-align:center;padding:48px 16px 24px;position:relative;
+}
+.hero .kicker{
+  font-family:var(--sans);letter-spacing:.4em;text-transform:uppercase;
+  font-size:.75rem;color:var(--ink-soft);
+}
+.hero p.lead{max-width:760px;margin:14px auto 0;color:var(--ink-soft);font-size:1.08rem}
+.scrollcue{display:inline-block;margin-top:18px;font-size:1.6rem;animation:bob 1.8s ease-in-out infinite;color:var(--accent2)}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+/* ---------- Bandeau contexte ---------- */
+.context{
+  background:color-mix(in srgb, var(--panel) 90%, transparent);
+  border:1px solid var(--line);border-left:5px solid var(--accent2);
+  border-radius:14px;padding:18px 22px;margin:18px 0;
+  box-shadow:0 8px 24px var(--shadow);
+}
+.context h3{margin:.1em 0 .3em;color:var(--accent)}
+
+/* ---------- Cartes de mythe ---------- */
+.grid{display:grid;gap:22px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+
+.myth{
+  position:relative;overflow:hidden;
+  background:var(--panel);
+  border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 10px 26px var(--shadow);
+  display:flex;flex-direction:column;
+  opacity:0;transform:translateY(26px);
+  transition:transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .3s;
+}
+.myth.in{opacity:1;transform:none}
+.myth:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 18px 40px var(--shadow)}
+.myth .art{cursor:zoom-in;background:linear-gradient(135deg,var(--bg2),var(--panel));border-bottom:1px solid var(--line)}
+.myth .art svg{display:block;width:100%;height:auto}
+.myth .body{padding:16px 18px 18px}
+.myth .cult{font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.myth h3{margin:.25em 0 .4em;color:var(--accent);font-size:1.7rem}
+.myth p{margin:.4em 0;color:var(--ink)}
+.myth .expl{color:var(--ink-soft);font-size:.96rem}
+.meta{font-family:var(--sans);font-size:.7rem;color:var(--ink-soft);padding:8px 18px;border-top:1px dashed var(--line);background:color-mix(in srgb,var(--bg2) 50%,transparent)}
+
+/* Verdict badge */
+.verdict{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;padding:4px 12px;border-radius:999px;border:1px solid;
+  position:absolute;top:12px;right:12px;z-index:2;
+  backdrop-filter:blur(4px);
+  background:color-mix(in srgb,var(--panel) 75%,transparent);
+}
+.verdict.v-true{color:var(--true);border-color:var(--true)}
+.verdict.v-false{color:var(--false);border-color:var(--false)}
+.verdict.v-nuance{color:var(--nuance);border-color:var(--nuance)}
+
+/* ---------- Lightbox (images / svg agrandis) ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:200;display:none;
+  align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  background:rgba(8,6,16,.86);backdrop-filter:blur(6px);
+  padding:24px;
+}
+.lightbox.open{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}}
+.lightbox .stage{max-width:min(92vw,900px);max-height:78vh;overflow:auto;border-radius:16px;box-shadow:0 30px 80px #000;background:var(--panel)}
+.lightbox .stage svg,.lightbox .stage img{display:block;width:100%;height:auto}
+.lightbox .cap{color:#f4ecd8;font-family:var(--sans);font-size:.9rem;text-align:center;max-width:700px}
+.lightbox .x{position:absolute;top:18px;right:22px;font-size:2rem;color:#fff;cursor:pointer;background:none;border:none}
+.lightbox .hint{color:#cdbf9c;font-size:.78rem;font-family:var(--sans)}
+
+/* ---------- Footer nav inter-pages ---------- */
+.pager{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:40px 0 20px}
+.pager a{
+  font-family:var(--sans);font-size:.85rem;padding:8px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  transition:transform .15s, background .3s;
+}
+.pager a:hover{transform:translateY(-2px);background:var(--bg2);color:var(--accent)}
+.sitefoot{text-align:center;color:var(--ink-soft);font-size:.8rem;padding:30px 0;font-family:var(--sans)}
+
+/* ---------- Recherche / filtres ---------- */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.tools input,.tools select{
+  font-family:var(--sans);font-size:.9rem;padding:9px 14px;border-radius:10px;
+  border:1px solid var(--line);background:var(--panel);color:var(--ink);
+}
+.tools input{flex:1;min-width:200px}
+.count{font-family:var(--sans);font-size:.8rem;color:var(--ink-soft)}
+
+/* Utilitaires d'apparition */
+.reveal{opacity:0;transform:translateY(20px);transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* =====================================================================
+   Variantes de mise en page — une disposition distincte par catégorie
+   ===================================================================== */
+
+/* 1 — Grille classique sur ciel étoilé (cosmogoniques) */
+.lay-grid #mount{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+
+/* 2 — Grandes cartes sur deux colonnes (théogoniques) */
+.lay-duo #mount{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}
+.lay-duo .myth h3{font-size:2rem}
+
+/* 3 — Mosaïque en colonnes / masonry (anthropogoniques) */
+.lay-masonry #mount{display:block;column-width:300px;column-gap:22px}
+.lay-masonry .myth{display:inline-block;width:100%;margin:0 0 22px;break-inside:avoid}
+
+/* 4 — Liste : illustration à gauche, texte à droite (étiologiques) */
+.lay-list #mount{grid-template-columns:1fr}
+.lay-list .myth{flex-direction:row}
+.lay-list .myth .art{flex:0 0 42%;border-bottom:none;border-right:1px solid var(--line)}
+.lay-list .myth .body{flex:1}
+@media (max-width:680px){.lay-list .myth{flex-direction:column}.lay-list .myth .art{border-right:none;border-bottom:1px solid var(--line)}}
+
+/* 5 — Cartes centrées sur le verdict (moraux) */
+.lay-moral #mount{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.lay-moral .verdict{position:static;display:block;width:max-content;margin:14px auto 0;font-size:.9rem;padding:6px 16px}
+.lay-moral .myth .body{text-align:center}
+
+/* 6 — Colonne unique façon parchemin (fondateurs) */
+.lay-scroll #mount{grid-template-columns:1fr;max-width:760px;margin:0 auto}
+.lay-scroll .myth{border-radius:8px;border-left:6px solid var(--accent2)}
+
+/* 7 — Disposition alternée gauche/droite (historiques) */
+.lay-zigzag #mount{grid-template-columns:1fr;max-width:880px;margin:0 auto;gap:34px}
+.lay-zigzag .myth{flex-direction:row}
+.lay-zigzag .myth:nth-child(even){flex-direction:row-reverse}
+.lay-zigzag .myth .art{flex:0 0 46%}
+@media (max-width:680px){.lay-zigzag .myth,.lay-zigzag .myth:nth-child(even){flex-direction:column}}
+
+/* 8 — Trois colonnes dramatiques (eschatologiques) */
+.lay-trio #mount{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.lay-trio .myth{background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--panel) 70%, #000 30%))}
+
+/* Hero ornemental propre à chaque page */
+.crest{width:90px;height:90px;margin:0 auto 10px;display:block;filter:drop-shadow(0 6px 14px var(--shadow));animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flame .crest{animation:flick 2.2s ease-in-out infinite}
+@keyframes flick{50%{transform:scale(1.08) rotate(-3deg);filter:drop-shadow(0 0 18px var(--halo))}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .myth{opacity:1;transform:none}
+}

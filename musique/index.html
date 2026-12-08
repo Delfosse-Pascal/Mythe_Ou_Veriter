@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎵 Musique — Mythe ou Vérité</title>
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<style>
+  :root{--bg:#14101f;--panel:#1f1830;--ink:#f3ecff;--soft:#b9aee0;--line:#3a3260;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);
+       background:linear-gradient(160deg,#14101f,#241a3a);min-height:100vh}
+  h1{font-family:"Gabriola","Segoe Script",cursive;font-size:1.5rem;margin:10px 14px 4px;text-align:center}
+  .now{margin:0 14px 8px;text-align:center;color:var(--soft);font-size:.8rem;min-height:1.1em}
+  .orb{width:74px;height:74px;border-radius:18px;border:none;cursor:pointer;display:block;margin:6px auto 10px;position:relative;
+       background:linear-gradient(90deg,#ff004c,#ff8a00,#ffe400,#48ff00,#00ffd5,#0066ff,#b400ff,#ff004c);
+       background-size:300% 100%;animation:flow 5s linear infinite;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+  .orb::after{content:"\25B6";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+  .orb.playing::after{content:"\23F8"}
+  @keyframes flow{to{background-position:300% 0}}
+  .ctrl{display:flex;justify-content:center;gap:14px;margin:0 0 8px}
+  .ctrl button{background:none;border:none;color:var(--soft);font-size:1.3rem;cursor:pointer}
+  .ctrl button:hover{color:#fff}
+  .bar{height:6px;background:#0e0a18;border-radius:4px;margin:6px 14px;cursor:pointer;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8a00,#b400ff)}
+  ul{list-style:none;margin:8px 10px;padding:0;max-height:120px;overflow:auto}
+  li{padding:6px 10px;border-radius:8px;font-size:.82rem;cursor:pointer;color:var(--soft);display:flex;justify-content:space-between;gap:8px}
+  li:hover{background:#2a2142;color:#fff}
+  li.on{background:linear-gradient(135deg,#6c2bd9,#b400ff);color:#fff}
+  .foot{text-align:center;color:var(--soft);font-size:.68rem;margin:6px}
+</style>
+</head>
+<body>
+<h1>✦ Musique d'ambiance</h1>
+<div class="now" id="now">Appuyez sur ▶ pour lancer</div>
+<button class="orb" id="orb" title="Lecture / pause" aria-label="Lecture / pause"></button>
+<div class="ctrl">
+  <button id="prev" title="Précédent">⏮</button>
+  <button id="loop" title="Répéter">🔁</button>
+  <button id="next" title="Suivant">⏭</button>
+</div>
+<div class="bar" id="bar"><i id="fill"></i></div>
+<ul id="list"></ul>
+<div class="foot">Cette fenêtre peut rester ouverte pendant que vous explorez le site&nbsp;: la musique continue.</div>
+<audio id="audio" preload="none"></audio>
+
+<script>
+(function(){
+  var TRACKS=[];
+  for(var i=1;i<=7;i++){ TRACKS.push({src:encodeURI('Musique ('+i+').mp3'), name:'Ambiance mythique n°'+i}); }
+  var audio=document.getElementById('audio'),orb=document.getElementById('orb'),now=document.getElementById('now');
+  var fill=document.getElementById('fill'),bar=document.getElementById('bar'),list=document.getElementById('list');
+  var cur=0,looping=false;
+  TRACKS.forEach(function(t,idx){
+    var li=document.createElement('li');
+    li.innerHTML='<span>'+t.name+'</span><span>'+(idx+1)+'/'+TRACKS.length+'</span>';
+    li.addEventListener('click',function(){load(idx);play();});
+    list.appendChild(li);
+  });
+  function marks(){ list.querySelectorAll('li').forEach(function(li,idx){ li.classList.toggle('on',idx===cur); }); }
+  function load(i){ cur=(i+TRACKS.length)%TRACKS.length; audio.src=TRACKS[cur].src; now.textContent=TRACKS[cur].name; marks(); }
+  function play(){ audio.play().then(function(){orb.classList.add('playing');}).catch(function(){now.textContent='Audio introuvable : '+TRACKS[cur].src;}); }
+  orb.addEventListener('click',function(){ if(!audio.src)load(0); if(audio.paused)play(); else{audio.pause();orb.classList.remove('playing');} });
+  document.getElementById('prev').addEventListener('click',function(){load(cur-1);play();});
+  document.getElementById('next').addEventListener('click',function(){load(cur+1);play();});
+  document.getElementById('loop').addEventListener('click',function(){looping=!looping;this.style.color=looping?'#fff':'';});
+  audio.addEventListener('timeupdate',function(){ if(audio.duration)fill.style.width=(audio.currentTime/audio.duration*100)+'%'; });
+  audio.addEventListener('ended',function(){ if(looping)play(); else{load(cur+1);play();} });
+  bar.addEventListener('click',function(e){ if(audio.duration){var r=bar.getBoundingClientRect();audio.currentTime=(e.clientX-r.left)/r.width*audio.duration;} });
+  load(0);
+  // La fenêtre ayant été ouverte par un clic, on tente une lecture immédiate.
+  play();
+})();
+</script>
+</body>
+</html>
